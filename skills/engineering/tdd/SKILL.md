@@ -34,3 +34,12 @@ Ask: "What's the public interface, and which seams should we test?"
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+
+## Two-phase order
+
+Work the acceptance criteria in two passes to avoid constant context-switching between the primary flow and edge cases:
+
+1. **Happy path first.** Iterate red → green on the primary user flow until it is complete. Ignore edge cases and error paths during this phase — add them to a list but don't implement them yet.
+2. **Edge cases second.** Once the happy path is done, implement the remaining edge cases and negative paths together in a final red → green pass. Most of the supporting infrastructure (validation, error handling) already exists from phase 1, so these can be batched without a separate setup cycle for each one.
+
+This order keeps focus on the core behaviour first and defers branching cases until the shape of the implementation is known.
