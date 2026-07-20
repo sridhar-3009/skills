@@ -21,6 +21,8 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 **Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything — agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
+When proposing seams, give each candidate a brief trade-off note — what it catches and what it misses — so the user can make an informed choice rather than picking a name without context. For example: "A: component boundary — catches rendering bugs but misses network failures. B: integration boundary — catches the full round-trip but is slower and harder to isolate." Then ask which seam to use.
+
 Ask: "What's the public interface, and which seams should we test?"
 
 ## Anti-patterns
