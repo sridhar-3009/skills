@@ -66,6 +66,16 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
+<criteria-rules>
+
+Every acceptance criterion must be **falsifiable**. Before publishing any ticket, verify each criterion against three rules:
+
+- **Pair it with a disproof.** State the observation that shows it false, and run it at the base commit the implementer starts from. If the criterion doesn't fail at that commit, it grades nothing — strike it or rewrite it so it does.
+- **A criterion grades only what this ticket owns.** If satisfying it requires editing files outside this ticket's scope, it belongs to another ticket. Verify by reading the artifact, never from memory.
+- **Evidence is derived, not echoed.** If the assertion holds when the implementation is deleted, it grades the harness. Rewrite it so the expected value comes from an independent source of truth, not the implementation itself.
+
+</criteria-rules>
+
 <local-ticket-template>
 
 # <NN> — <Ticket title>
