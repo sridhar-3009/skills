@@ -12,4 +12,6 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Once done, use /code-review to review the work.
 
+If working from a **local markdown ticket** (`.scratch/…/issues/<NN>-<slug>.md`), update its `**Status:**` field to `resolved` as part of the same commit — so the resolved state and the code land atomically. Blocking edges on other tickets read this field to determine when they can start, so leaving it as `ready-for-agent` after the work is done silently holds up the frontier.
+
 Commit your work to the current branch.
