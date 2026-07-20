@@ -73,7 +73,19 @@ Send a single message with two `Agent` tool calls. Use the `general-purpose` sub
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### 5. Aggregate
+### 5. Verify sub-agent findings
+
+Treat every sub-agent finding as an **unverified lead**, not a confirmed result. Before aggregating:
+
+1. Open the relevant file and read the hunk the finding references.
+2. Validate the claim against the diff, the standard cited, or the spec line quoted.
+3. Confirm the issue is real, has clear impact, and has a practical fix.
+4. Discard any finding that lacks a supported location, accurate evidence, or meaningful impact.
+5. Inspect the complete diff independently — account for every changed file and check callers, tests, error paths, and boundary behaviour. Add findings the sub-agents missed.
+
+Rewrite the final report from verified evidence. Do not reproduce sub-agent output verbatim. If you couldn't access all relevant context, note that explicitly rather than claiming the review is complete.
+
+### 6. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
