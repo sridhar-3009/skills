@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You don't remember every skill, so ask.
 
+**Verify before asserting.** Before claiming what a skill's process includes, recommending that a documented step be skipped, or stating what a skill does or does not do, open that skill's actual `SKILL.md` file. The one-line summaries in this document exist for orientation only — they are never sufficient grounds for a skip recommendation or a behavioral assertion. If you haven't read it, you don't know it.
+
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
