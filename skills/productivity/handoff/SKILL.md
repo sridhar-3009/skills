@@ -14,3 +14,14 @@ Do not duplicate content already captured in other artifacts (specs, plans, ADRs
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+End the document with a **ready-to-run launcher** so the recipient can start a fresh agent directly — not just read a path:
+
+```bash
+cd <workspace> && \
+claude "Read this dispatch, then execute it.
+
+$(cat <handoff-path>)"
+```
+
+Three parts are all load-bearing: `cd` puts the agent in the right working tree, `claude "…"` actually starts it, and `$(cat …)` inlines the doc so the orders arrive as the opening message rather than a path the agent must go find. Add `-p` for a headless, non-interactive run.
