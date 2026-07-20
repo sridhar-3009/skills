@@ -72,4 +72,10 @@ A description of the things that are out of scope for this spec.
 
 Any further notes about the feature.
 
+## Governing Decisions
+
+_(Optional — omit if no ADRs apply.)_ A short list of ADRs that materially constrain this spec, with a one-line note on what each one rules in or out. Link only ADRs whose constraint is load-bearing for a reader trying to understand the implementation choices above; skip ADRs that are merely background.
+
+- [ADR-NNN title](link) — what it rules in or out for this spec
+
 </spec-template>
