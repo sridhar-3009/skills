@@ -105,3 +105,11 @@ The end-to-end behaviour this ticket makes work, from the user's perspective —
 In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
 
 Work the frontier one ticket at a time with `/implement`, clearing context between tickets.
+
+**One-ticket-per-context pattern**: to keep each implementation session sharp, start a fresh conversation for each ticket:
+
+```
+Use /implement to resolve the tickets one at a time. Start with the first unblocked ticket in dependency order. When a ticket is complete, start a fresh conversation and invoke /implement for the next ticket. Repeat until every ticket is complete.
+```
+
+This pattern keeps implementation sessions narrowly scoped and refreshes context at a natural boundary before accumulated context degrades model performance. It requires no orchestration infrastructure — each session exit is the context boundary.
